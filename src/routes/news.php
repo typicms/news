@@ -49,7 +49,7 @@ Route::middleware('admin')
 /*
  * API routes
  */
-Route::middleware(['api', 'auth:api'])->prefix('api')->group(function (Router $router): void {
+Route::middleware(['web', 'api', 'auth'])->prefix('api')->group(function (Router $router): void {
     $router->get('news', [ApiController::class, 'index'])->middleware('can:read news');
     $router->patch('news/{news}', [ApiController::class, 'updatePartial'])->middleware('can:update news');
     $router->post('news/{news}/duplicate', [ApiController::class, 'duplicate'])->middleware('can:create news');
