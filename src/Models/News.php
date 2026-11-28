@@ -110,7 +110,9 @@ class News extends Model implements Feedable
     {
         $locale ??= app()->getLocale();
 
-        return ModuleUrl::item('news', $this->translate('slug', $locale), $locale);
+        $slug = $this->translate('slug', $locale);
+
+        return ModuleUrl::item('news', is_string($slug) ? $slug : null, $locale);
     }
 
     public function previewUrl(?string $locale = null): ?string
