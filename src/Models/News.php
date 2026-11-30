@@ -128,13 +128,15 @@ class News extends Model implements Feedable
 
     public function toFeedItem(): FeedItem
     {
+        $author = $this->getAttribute('author');
+
         return FeedItem::create()
             ->id($this->id)
             ->title($this->title ?? '')
             ->summary($this->summary ?? '')
             ->updated($this->updated_at ?? now())
             ->link($this->url() ?? '')
-            ->authorName(is_string($author = $this->getAttribute('author')) ? $author : config()->string('app.name'));
+            ->authorName(is_string($author) ? $author : config()->string('app.name'));
     }
 
     /** @return Attribute<string, null> */
