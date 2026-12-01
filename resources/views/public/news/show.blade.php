@@ -42,7 +42,7 @@
             ]"
             />
             @if ($model->summary)
-                <p class="news-summary">{!! nl2br($model->summary) !!}</p>
+                <p class="news-summary">{{ $model->summary }}</p>
             @endif
 
             <x-core::share-links :$model />
