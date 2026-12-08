@@ -11,7 +11,7 @@
             <h2 class="news-list-item-title">{{ $news->title }}</h2>
             <div class="news-list-item-date"><x-core::date-localized :date="$news->date" /></div>
             @if ($news->summary)
-                <div class="news-list-item-summary">{{ $news->summary }}</div>
+                <div class="news-list-item-summary">{!! nl2br(e($news->summary)) !!}</div>
             @endif
             <a class="news-list-item-link stretched-link" href="{{ $news->url() }}">@lang('Read more')</a>
         </div>
