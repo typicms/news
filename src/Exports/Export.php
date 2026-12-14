@@ -54,7 +54,7 @@ class Export implements FromCollection, ShouldAutoSize, WithColumnFormatting, Wi
         ];
     }
 
-    /** @return string[] */
+    /** @return array<int, string> */
     public function headings(): array
     {
         return [
